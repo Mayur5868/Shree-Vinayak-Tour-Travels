@@ -1,0 +1,426 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin or staff account mapped by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["Super Admin", "Tour Manager", "Sales Executive", "Content Editor"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "active", "createdAt"]
+    },
+    "Destination": {
+      "title": "Destination",
+      "description": "Domestic or international travel destination landing entity.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 120, "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Domestic", "International"] },
+        "region": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "description": { "type": "string", "maxLength": 6000 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "startingPrice": { "type": "number" },
+        "bestTimeToVisit": { "type": "string", "maxLength": 200 },
+        "weatherInfo": { "type": "string", "maxLength": 400 },
+        "currencyInfo": { "type": "string", "maxLength": 200 },
+        "visaInfo": { "type": "string", "maxLength": 2000 },
+        "visaLastVerified": { "type": "string", "maxLength": 40 },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "category", "region", "description", "imageUrl", "startingPrice", "published"]
+    },
+    "TourPackage": {
+      "title": "TourPackage",
+      "description": "Complete domestic or international holiday package with itinerary and pricing.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 140, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "enum": ["Domestic", "International"] },
+        "destinationId": { "type": "string", "maxLength": 128 },
+        "destinationName": { "type": "string", "maxLength": 120 },
+        "featuredImage": { "type": "string", "maxLength": 500 },
+        "galleryImages": { "type": "array" },
+        "description": { "type": "string", "maxLength": 8000 },
+        "days": { "type": "number" },
+        "nights": { "type": "number" },
+        "startingPrice": { "type": "number" },
+        "pricePerPerson": { "type": "number" },
+        "childPrice": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "minTravellers": { "type": "number" },
+        "maxTravellers": { "type": "number" },
+        "hotelCategory": { "type": "string", "maxLength": 120 },
+        "mealInfo": { "type": "string", "maxLength": 300 },
+        "transportDetails": { "type": "string", "maxLength": 400 },
+        "sightseeingInfo": { "type": "string", "maxLength": 600 },
+        "itinerary": { "type": "array" },
+        "inclusions": { "type": "array" },
+        "exclusions": { "type": "array" },
+        "termsAndConditions": { "type": "string", "maxLength": 4000 },
+        "availableDates": { "type": "array" },
+        "advanceAmount": { "type": "number" },
+        "remainingPaymentInfo": { "type": "string", "maxLength": 400 },
+        "visaInfo": { "type": "string", "maxLength": 2000 },
+        "visaLastVerified": { "type": "string", "maxLength": 40 },
+        "passportRequirements": { "type": "string", "maxLength": 1000 },
+        "flightInfo": { "type": "string", "maxLength": 800 },
+        "insuranceInfo": { "type": "string", "maxLength": 800 },
+        "currencyInfo": { "type": "string", "maxLength": 300 },
+        "bestTimeToVisit": { "type": "string", "maxLength": 200 },
+        "weatherInfo": { "type": "string", "maxLength": 400 },
+        "guidelines": { "type": "string", "maxLength": 2000 },
+        "featured": { "type": "boolean" },
+        "groupTour": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Published", "Draft", "Archived"] },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "category", "destinationName", "featuredImage", "days", "nights", "pricePerPerson", "advanceAmount", "published", "status"]
+    },
+    "UpcomingTour": {
+      "title": "UpcomingTour",
+      "description": "Scheduled fixed-departure group tour with live seat inventory.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 140 },
+        "tourName": { "type": "string", "maxLength": 180 },
+        "packageId": { "type": "string", "maxLength": 128 },
+        "destinationName": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Domestic", "International"] },
+        "departureDate": { "type": "string", "maxLength": 30 },
+        "returnDate": { "type": "string", "maxLength": 30 },
+        "totalDays": { "type": "number" },
+        "pricePerPerson": { "type": "number" },
+        "totalSeats": { "type": "number" },
+        "bookedSeats": { "type": "number" },
+        "availableSeats": { "type": "number" },
+        "status": { "type": "string", "enum": ["Upcoming", "Booking Open", "Filling Fast", "Almost Full", "Sold Out", "Completed", "Cancelled"] },
+        "featuredImage": { "type": "string", "maxLength": 500 },
+        "itinerary": { "type": "array" },
+        "pickupLocation": { "type": "string", "maxLength": 200 },
+        "accommodationDetails": { "type": "string", "maxLength": 400 },
+        "groupInfo": { "type": "string", "maxLength": 400 },
+        "advanceAmount": { "type": "number" },
+        "remainingPaymentDeadline": { "type": "string", "maxLength": 60 },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "tourName", "destinationName", "departureDate", "returnDate", "totalDays", "pricePerPerson", "totalSeats", "bookedSeats", "availableSeats", "status", "advanceAmount", "published"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Customer advance tour booking record with payment verification status.",
+      "type": "object",
+      "properties": {
+        "referenceNumber": { "type": "string", "maxLength": 40 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 140 },
+        "mobile": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "destinationName": { "type": "string", "maxLength": 120 },
+        "packageId": { "type": "string", "maxLength": 128 },
+        "packageTitle": { "type": "string", "maxLength": 180 },
+        "upcomingTourId": { "type": "string", "maxLength": 128 },
+        "travelDate": { "type": "string", "maxLength": 40 },
+        "adults": { "type": "number" },
+        "children": { "type": "number" },
+        "infants": { "type": "number" },
+        "totalTravellers": { "type": "number" },
+        "pickupCity": { "type": "string", "maxLength": 120 },
+        "specialRequirements": { "type": "string", "maxLength": 1500 },
+        "preferredContact": { "type": "string", "enum": ["WhatsApp", "Phone", "Email"] },
+        "packageTotal": { "type": "number" },
+        "advanceAmount": { "type": "number" },
+        "remainingBalance": { "type": "number" },
+        "paymentDueDate": { "type": "string", "maxLength": 40 },
+        "paymentVerified": { "type": "boolean" },
+        "transactionRef": { "type": "string", "maxLength": 120 },
+        "paymentReceiptName": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["New Booking", "Enquiry Received", "Awaiting Confirmation", "Advance Pending", "Advance Paid", "Confirmed", "Payment Pending", "Completed", "Cancelled"] },
+        "adminNotes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceNumber", "fullName", "mobile", "email", "destinationName", "packageTitle", "travelDate", "adults", "children", "infants", "totalTravellers", "pickupCity", "preferredContact", "packageTotal", "advanceAmount", "remainingBalance", "paymentVerified", "status", "createdAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Multi-step custom travel enquiry and CRM lead record.",
+      "type": "object",
+      "properties": {
+        "enquiryId": { "type": "string", "maxLength": 40 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "travelScope": { "type": "string", "enum": ["Domestic", "International"] },
+        "destination": { "type": "string", "maxLength": 140 },
+        "startingCity": { "type": "string", "maxLength": 120 },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "endDate": { "type": "string", "maxLength": 40 },
+        "flexibleDates": { "type": "boolean" },
+        "adults": { "type": "number" },
+        "children": { "type": "number" },
+        "infants": { "type": "number" },
+        "groupType": { "type": "string", "enum": ["Family", "Couple", "Friends", "Solo", "Corporate"] },
+        "budgetPerPerson": { "type": "number" },
+        "totalBudget": { "type": "number" },
+        "budgetTier": { "type": "string", "enum": ["Economy", "Standard", "Premium", "Luxury"] },
+        "hotelCategory": { "type": "string", "maxLength": 80 },
+        "transportPreference": { "type": "string", "maxLength": 120 },
+        "mealsPreference": { "type": "string", "maxLength": 120 },
+        "sightseeingPreference": { "type": "string", "maxLength": 200 },
+        "adventureActivities": { "type": "boolean" },
+        "honeymoonArrangements": { "type": "boolean" },
+        "specialRequests": { "type": "string", "maxLength": 1500 },
+        "customerName": { "type": "string", "maxLength": 140 },
+        "mobile": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 1500 },
+        "assignedStaff": { "type": "string", "maxLength": 120 },
+        "followUpDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["New", "Contacted", "Interested", "Quotation Sent", "Follow-up Required", "Converted", "Not Interested", "Closed"] },
+        "internalNotes": { "type": "string", "maxLength": 3000 },
+        "convertedBookingId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["enquiryId", "travelScope", "destination", "startingCity", "startDate", "adults", "groupType", "budgetTier", "customerName", "mobile", "email", "status", "createdAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "CRM customer profile managed by admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 140 },
+        "mobile": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "city": { "type": "string", "maxLength": 120 },
+        "totalBookings": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "mobile", "email", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer review subject to admin approval before public display.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "maxLength": 120 },
+        "packageTitle": { "type": "string", "maxLength": 180 },
+        "destinationName": { "type": "string", "maxLength": 120 },
+        "rating": { "type": "number" },
+        "title": { "type": "string", "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "approved": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "packageTitle", "destinationName", "rating", "title", "description", "approved", "featured", "createdAt"]
+    },
+    "BlogArticle": {
+      "title": "BlogArticle",
+      "description": "Travel blog article or destination guide.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 140 },
+        "title": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 80 },
+        "tags": { "type": "array" },
+        "author": { "type": "string", "maxLength": 100 },
+        "excerpt": { "type": "string", "maxLength": 400 },
+        "content": { "type": "string", "maxLength": 20000 },
+        "featuredImage": { "type": "string", "maxLength": 500 },
+        "relatedPackageIds": { "type": "array" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "published": { "type": "boolean" },
+        "publishedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["slug", "title", "category", "author", "excerpt", "content", "featuredImage", "published", "publishedAt"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Seasonal discount or promotional offer.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "code": { "type": "string", "maxLength": 40 },
+        "discountText": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 600 },
+        "validUntil": { "type": "string", "maxLength": 40 },
+        "scope": { "type": "string", "maxLength": 80 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["title", "code", "discountText", "description", "validUntil", "active"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Frequently asked question entry.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "maxLength": 80 },
+        "question": { "type": "string", "maxLength": 300 },
+        "answer": { "type": "string", "maxLength": 2500 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" }
+      },
+      "required": ["category", "question", "answer", "order", "published"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Travel gallery photo item.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "destinationName": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 80 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "caption": { "type": "string", "maxLength": 400 },
+        "published": { "type": "boolean" }
+      },
+      "required": ["title", "destinationName", "category", "imageUrl", "published"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Newsletter email subscription.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "WebsiteSettings": {
+      "title": "WebsiteSettings",
+      "description": "Public website contact, branding, and SEO configuration.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "location": { "type": "string", "maxLength": 200 },
+        "officeAddress": { "type": "string", "maxLength": 400 },
+        "heroHeadline": { "type": "string", "maxLength": 200 },
+        "heroSubtitle": { "type": "string", "maxLength": 300 },
+        "aboutContent": { "type": "string", "maxLength": 5000 },
+        "paymentInstructions": { "type": "string", "maxLength": 2000 },
+        "upiId": { "type": "string", "maxLength": 120 },
+        "bankDetails": { "type": "string", "maxLength": 600 },
+        "razorpayEnabled": { "type": "boolean" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "gaMeasurementId": { "type": "string", "maxLength": 60 }
+      },
+      "required": ["companyName", "phone", "whatsappNumber", "email", "location"]
+    },
+    "EmailTemplate": {
+      "title": "EmailTemplate",
+      "description": "Admin-editable automated email templates.",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "maxLength": 80 },
+        "name": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "body": { "type": "string", "maxLength": 5000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "name", "subject", "body"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Admin audit trail.",
+      "type": "object",
+      "properties": {
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "maxLength": 80 },
+        "entityType": { "type": "string", "maxLength": 80 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorEmail", "action", "entityType", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin and staff role assignments."
+    },
+    "/destinations/{destinationId}": {
+      "schema": { "$ref": "#/entities/Destination" },
+      "description": "Domestic and international destinations."
+    },
+    "/packages/{packageId}": {
+      "schema": { "$ref": "#/entities/TourPackage" },
+      "description": "Domestic and international tour packages."
+    },
+    "/upcomingTours/{tourId}": {
+      "schema": { "$ref": "#/entities/UpcomingTour" },
+      "description": "Scheduled upcoming group departures with seat counts."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Advance tour bookings and payment verification state."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Custom 5-step travel enquiries and CRM pipeline."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "CRM customer records."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews moderated by admin."
+    },
+    "/blogs/{blogId}": {
+      "schema": { "$ref": "#/entities/BlogArticle" },
+      "description": "Travel blog articles and destination guides."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Active seasonal discounts and offers."
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Frequently asked questions."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Travel photography gallery."
+    },
+    "/newsletter/{subId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter email subscribers."
+    },
+    "/websiteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/WebsiteSettings" },
+      "description": "Public branding, contact, and SEO settings."
+    },
+    "/emailTemplates/{templateId}": {
+      "schema": { "$ref": "#/entities/EmailTemplate" },
+      "description": "Admin-managed email templates."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Admin activity log."
+    }
+  }
+}

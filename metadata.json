@@ -1,0 +1,6 @@
+{
+  "name": "Shree Vinayak Tour and Travels",
+  "description": "Domestic and international tour packages, fixed-departure group tours, customized holidays, and advance booking platform for Shree Vinayak Tour and Travels.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
